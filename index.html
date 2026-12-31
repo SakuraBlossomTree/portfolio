@@ -3,314 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Yohib Hussain — Portfolio</title>
+    <meta name="description" content="Yohib Hussain — Computer Science student and game developer.">
+    <link rel="icon" href="public/images/pfp.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css" integrity="sha512-ApSLB1Pd3/bZN8fWB/RG9YhN/7bd9Hkf3AGaE2mPfebjrxagjuBtx2GcgdqIlJkUzwylBo61r9Xa9NmgBI0swA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="bg" aria-hidden="true">
+        <div class="bg-caustic c1"></div>
+        <div class="bg-caustic c2"></div>
+        <div class="bg-caustic c3"></div>
+        <div class="bg-stripes"></div>
+    </div>
 
-    <canvas id="bgCanvas"></canvas>
+    <!-- ============ SIDEBAR MENU ============ -->
+    <aside class="sidebar">
+        <a href="#home" class="side-logo" aria-label="Home"><img src="public/images/pfp.png" alt=""></a>
+        <nav class="side-nav" aria-label="Main">
+            <a href="#home" data-section="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+            <a href="#about" data-section="about"><i class="fa-solid fa-id-card"></i><span>Status</span></a>
+            <a href="#skills" data-section="skills"><i class="fa-solid fa-bolt"></i><span>Skills</span></a>
+            <a href="#projects" data-section="projects"><i class="fa-solid fa-layer-group"></i><span>Projects</span></a>
+            <a href="#contact" data-section="contact"><i class="fa-solid fa-paper-plane"></i><span>Contact</span></a>
+        </nav>
+        <a href="YohibHussain.pdf" class="side-resume" target="_blank" rel="noopener noreferrer" aria-label="Resume"><i class="fa-solid fa-file-lines"></i><span>CV</span></a>
+    </aside>
 
-    <nav id="mainNav">
-        <div class="nav-inner">
-            <a href="#introduction" class="nav-logo geist-custom">
-                <img src="public\images\pfp.png" alt="Logo" style="height: 32px; width: 32px; object-fit: cover; border-radius: 50%; display: block;">
-            </a>
-            <div class="nav-links">
-                <a href="#aboutme">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects-wrapper">Projects</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <div class="nav-actions">
-                <a href="Resume_3.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn nav-resume-btn">
-                    <i class="fa-solid fa-file"></i> Resume
-                </a>
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-            </div>
-        </div>
-    </nav>
-
-    
-
-    
-    <section id="introduction">
-        <div class="sentence">Hi, my name is</div>
-        <div class="name" id="name"></div>
-    </section>
-
-    <section id="aboutme" class="reveal">
-        <div class="aboutmecontent">
-            <div class="aboutmeheader geist-custom">About Me</div>
-            <div class="aboutmedescription">I'm a Computer Science student and Game Developer who enjoys building games, 
-                                            tools, or anything that interest's me. Most of my projects start with a problem
-                                            or idea that interests me, whether that's experimenting with AI,
-                                            developing gameplay systems, or creating applications that automate
-                                            everyday tasks.
-
-                                            I enjoy learning new technologies, exploring how systems work under the
-                                            hood, and turning concepts into polished user experiences.
-            </div>
-        </div>
-    </section>
-
-    <section id="skills" class="reveal">
-        <div class="skillscontent">
-            <div class="skillsheader geist-custom">Skills &amp; Tools</div>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h3>Languages</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fa-brands fa-python"></i> Python</span>
-                        <span class="skill-tag"><i class="fa-solid fa-code"></i> C#</span>
-                        <span class="skill-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
-                        <span class="skill-tag"><i class="fa-solid fa-code"></i> C++</span>
-                        <span class="skill-tag"><i class="fa-brands fa-java"></i> Java</span>
-                        <span class="skill-tag"><i class="fa-brands fa-rust"></i> Rust</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Frameworks &amp; Libraries</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fa-solid fa-code"></i> Godot</span>
-                        <span class="skill-tag"><i class="fa-brands fa-unity"></i> Unity</span>
-                        <span class="skill-tag"><i class="fa-brands fa-unreal-engine"></i> Unreal</span>
-                        <span class="skill-tag"><i class="fa-brands fa-react"></i> React Native</span>
-                        <span class="skill-tag"><i class="fa-solid fa-flask"></i> Flask</span>
-                        <span class="skill-tag"><i class="fa-solid fa-terminal"></i> tcod</span>
-                        
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Tools &amp; Platforms</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fa-solid fa-code"></i> VSCode</span>
-                        <span class="skill-tag"><i class="fa-brands fa-git-alt"></i> Git</span>
-                        <span class="skill-tag"><i class="fa-brands fa-vim"></i> Neovim</span>
-                        <span class="skill-tag"><i class="fa-brands fa-docker"></i> Docker</span>
-                        <span class="skill-tag"><i class="fa-brands fa-ubuntu"></i> Ubuntu / Linux</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Currently Exploring</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag"><i class="fa-solid fa-satellite-dish"></i> Icecast / Liquidsoap</span>
-                        <span class="skill-tag"><i class="fa-solid fa-music"></i> Subsonic API</span>
-                        <span class="skill-tag"><i class="fa-solid fa-cloud"></i> Cloudflare Tunnel</span>
-                    </div>
+    <main>
+        <!-- ============ HERO ============ -->
+        <section id="home" class="hero">
+            <div class="moon-hud" aria-label="Today">
+                <div class="moon" id="moon"><div class="moon-shadow" id="moonShadow"></div></div>
+                <div class="moon-text">
+                    <span class="moon-date" id="moonDate">12/22</span>
+                    <span class="moon-day" id="moonDay">Tuesday</span>
+                    <span class="moon-phase" id="moonPhase">Waxing Crescent</span>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <section class="horizontal-wrapper reveal" id="projects-wrapper">
-        <div class="sticky-container">
-                <div class="projectscontent">
-                    <div class="projectsheader geist-custom">Projects</div>
+            <div class="hero-wedge" aria-hidden="true"></div>
+
+            <div class="hero-copy">
+                <p class="kicker"><span>Welcome to my space</span></p>
+                <h1 class="hero-name">
+                    <span class="line l1">Yohib</span>
+                    <span class="line l2">Hussain</span>
+                </h1>
+                <p class="hero-role">
+                    <span class="role-label">Class</span>
+                    <span class="role-value" id="role">Game Developer</span>
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="slab slab-dark"><span>View Projects</span><i class="fa-solid fa-chevron-right"></i></a>
+                    <a href="#contact" class="slab slab-light"><span>Get In Touch</span><i class="fa-solid fa-chevron-right"></i></a>
                 </div>
-                <br />
-                <div class="horizontal-track" id="track">
-
-                    <!-- PROJECT 1 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\shapesandlasers.gif" alt="Shapes and Lasers preview" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">Shapes and Lasers</h2>
-                            <p class="project-description">
-                                A 2D arcade shooter game using basic shapes insipired by the likes of Galaga
-                                and Touhou bullet hell games.
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Godot</span>
-                                <span class="skill-tag">GDScript</span>
-                            </div>
-
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/shapes-and-lasers" class="btn secondary">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- PROJECT 2 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\Ishitori.jpg" alt="Ishitori preview" loading="lazy" style="object-fit: contain; background-color: var(--card-bg); padding: 10px;">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">Ishitori</h2>
-                            <p class="project-description">
-                                A React Native based application that let's you download anime wallpapers from booru sites.
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">React Native</span>
-                                <span class="skill-tag">JavaScript</span>
-                            </div>
-
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/Ishitori" class="btn secondary">Github</a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- PROJECT 3 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\SpaceRouge.gif" alt="Space Rogue preview" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">Space Rogue</h2>
-                            <p class="project-description">
-                                A Python/tcod roguelike space trading game built solo. Features procedural galaxy
-                                generation, an 8-commodity economy, fuel and debt systems, and a procedural
-                                mission generator.
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">tcod</span>
-                                <span class="skill-tag">Procedural Generation</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/SpaceRouge" class="btn secondary">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <!-- PROJECT 4 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\bad-apple.gif" alt="bad-apple-ascii-python preview" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">bad-apple-ascii-python</h2>
-                            <p class="project-description">
-                                Bad Apple Music video in the terminal using ASCII characters. Made in Python
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">BeautifulSoup</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/bad-apple-ascii-python" class="btn secondary">Github</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- PROJECT 5 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\pl.gif" alt="pl preview" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">pl</h2>
-                            <p class="project-description">
-                                A beautiful Terminal User Interface (TUI) music player built with Python and Rich, featuring YouTube search, local library support, and fuzzy search.
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">Web Scraping</span>
-                            </div>
-
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/pl" class="btn secondary">GitHub</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- PROJECT 6 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\Soundify.png" alt="Soundify preview" loading="lazy" style="object-fit: contain; background-color: var(--card-bg); padding: 10px;">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">Soundify</h2>
-                            <p class="project-description">
-                                Soundify is a (Not Yet) Open Source Music Client, it uses Piped and JioSaavan API to get audio sources
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">React Native</span>
-                                <span class="skill-tag">Javascript</span>
-                            </div>
-
-                            <div class="project-links">
-                                <a href="https://github.com/SakuraBlossomTree/Soundify" class="btn secondary">Github</a>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- PROJECT 7 -->
-                    <div class="project-item">
-                        <div class="project-image">
-                            <img src="public\images\DrunkenGoddessReflux.gif" alt="Drunken Goddess Reflux Android port preview" loading="lazy">
-                        </div>
-                        <div class="project-content">
-                            <h2 class="project-title">Drunken Goddess Reflux: Android Port</h2>
-                            <p class="project-description">
-                                An unofficial Android port of an Unreal Engine 5 card-and-drinking game, built by
-                                reverse engineering the PC release. I decoded its game data, Blueprints and
-                                decompiled C++ to recover the round rules, alcohol/bust logic and opponent AI,
-                                then re-implemented the game in a new UE 5.8 project and packaged it as an
-                                arm64 APK with touch-friendly UI.
-                            </p>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Unreal Engine</span>
-                                <span class="skill-tag">C++</span>
-                                <span class="skill-tag">Reverse Engineering</span>
-                                <span class="skill-tag">Android</span>
-                            </div>
-                        </div>
-                    </div>
+                <div class="hero-socials">
+                    <a href="https://github.com/SakuraBlossomTree" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:yohib.hussain@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="YohibHussain.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume"><i class="fa-solid fa-file-lines"></i></a>
                 </div>
-
             </div>
 
-
-        </div>
-    </section>
-
-    <section id="contact" class="reveal">
-        <div class="contactcontent">
-            <div class="contactheader geist-custom">Get In Touch</div>
-            <p class="contact-subtext">Have a project in mind, a question, or just want to talk about roguelikes and Touhou music? Reach out.</p>
-            <form class="contact-form" id="contactForm" action="mailto:yohib.hussain@gmail.com" method="post" enctype="text/plain">
-                <div class="form-row">
-                    <input type="text" name="name" placeholder="Your name" required>
-                    <input type="email" name="email" placeholder="Your email" required>
-                </div>
-                <textarea name="message" placeholder="Your message" rows="5" required></textarea>
-                <button type="submit" class="btn contact-submit">Send Message</button>
-            </form>
-            <div class="contact-alt-links">
-                <a href="https://github.com/SakuraBlossomTree" class="btn secondary"><i class="fa-brands fa-github"></i> GitHub</a>
-                <a href="mailto:yohib.hussain@gmail.com" class="btn secondary"><i class="fa-solid fa-envelope"></i> Email</a>
+            <div class="hero-portrait" aria-hidden="true">
+                <div class="echo e2"></div>
+                <div class="echo e1"></div>
+                <div class="portrait"><img src="public/images/pfp.png" alt=""></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <footer>
-        <p>© 2026 Yohib Hussain</p>
+        <!-- ============ STATUS / ABOUT ============ -->
+        <section id="about" class="screen reveal">
+            <header class="screen-head">
+                <span class="screen-num">01</span>
+                <h2>Status</h2>
+                <span class="screen-sub">About me</span>
+            </header>
 
-        <div class="footer-links">
-            <a href="https://github.com/SakuraBlossomTree" class="btn">
-                <i class="fa-brands fa-github"></i>
-            </a>
-            <a href="mailto:yohib.hussain@gmail.com" class="btn">
-                <i class="fa-solid fa-envelope"></i>
-            </a>
-        </div>
-    </footer>
+            <div class="status">
+                <div class="status-card">
+                    <div class="status-name">
+                        <span class="lv">Player <b>1</b></span>
+                        <span class="nm">Yohib Hussain</span>
+                    </div>
+                    <dl class="status-rows">
+                        <div><dt>Class</dt><dd>CS Student / Game Dev</dd></div>
+                        <div><dt>Focus</dt><dd>Games, tools &amp; automation</dd></div>
+                        <div><dt>Likes</dt><dd>Roguelikes, Touhou music</dd></div>
+                        <div><dt>Now</dt><dd>Self-hosted audio streaming</dd></div>
+                    </dl>
+                    <div class="status-bars">
+                        <div class="bar"><span>Projects</span><div class="track"><i style="--v:.8"></i></div><b>8</b></div>
+                        <div class="bar"><span>Languages</span><div class="track"><i style="--v:.6"></i></div><b>6</b></div>
+                        <div class="bar"><span>Engines</span><div class="track"><i style="--v:.3"></i></div><b>3</b></div>
+                    </div>
+                </div>
+                <div class="status-bio">
+                    <p class="lead">I build games, tools, or anything that interests me.</p>
+                    <p>Most of my projects start with a problem or idea that interests me, whether that's experimenting
+                        with AI, developing gameplay systems, or creating applications that automate everyday tasks.</p>
+                    <p>I enjoy learning new technologies, exploring how systems work under the hood, and turning
+                        concepts into polished user experiences.</p>
+                </div>
+            </div>
+        </section>
 
-    <script type="module" src="script.js"></script>
+        <!-- ============ SKILLS ============ -->
+        <section id="skills" class="screen reveal">
+            <header class="screen-head">
+                <span class="screen-num">02</span>
+                <h2>Skills</h2>
+                <span class="screen-sub">Skills &amp; tools</span>
+            </header>
+
+            <div class="tabs" role="tablist" aria-label="Skill categories">
+                <button role="tab" aria-selected="true" data-tab="lang">Languages</button>
+                <button role="tab" aria-selected="false" data-tab="eng">Frameworks</button>
+                <button role="tab" aria-selected="false" data-tab="tools">Tools</button>
+                <button role="tab" aria-selected="false" data-tab="explore">Exploring</button>
+            </div>
+
+            <div class="tab-panels">
+                <ul class="skill-list active" data-panel="lang" role="tabpanel">
+                    <li><i class="fa-brands fa-python"></i><span>Python</span></li>
+                    <li><i class="fa-solid fa-hashtag"></i><span>C#</span></li>
+                    <li><i class="fa-brands fa-js"></i><span>JavaScript</span></li>
+                    <li><i class="fa-solid fa-plus"></i><span>C++</span></li>
+                    <li><i class="fa-brands fa-java"></i><span>Java</span></li>
+                    <li><i class="fa-brands fa-rust"></i><span>Rust</span></li>
+                </ul>
+                <ul class="skill-list" data-panel="eng" role="tabpanel">
+                    <li><i class="fa-solid fa-robot"></i><span>Godot</span></li>
+                    <li><i class="fa-brands fa-unity"></i><span>Unity</span></li>
+                    <li><i class="fa-brands fa-unreal-engine"></i><span>Unreal</span></li>
+                    <li><i class="fa-brands fa-react"></i><span>React Native</span></li>
+                    <li><i class="fa-solid fa-flask"></i><span>Flask</span></li>
+                    <li><i class="fa-solid fa-terminal"></i><span>tcod</span></li>
+                </ul>
+                <ul class="skill-list" data-panel="tools" role="tabpanel">
+                    <li><i class="fa-solid fa-code"></i><span>VSCode</span></li>
+                    <li><i class="fa-brands fa-git-alt"></i><span>Git</span></li>
+                    <li><i class="fa-brands fa-vim"></i><span>Neovim</span></li>
+                    <li><i class="fa-brands fa-docker"></i><span>Docker</span></li>
+                    <li><i class="fa-brands fa-ubuntu"></i><span>Ubuntu / Linux</span></li>
+                </ul>
+                <ul class="skill-list" data-panel="explore" role="tabpanel">
+                    <li><i class="fa-solid fa-satellite-dish"></i><span>Icecast / Liquidsoap</span></li>
+                    <li><i class="fa-solid fa-music"></i><span>Subsonic API</span></li>
+                    <li><i class="fa-solid fa-cloud"></i><span>Cloudflare Tunnel</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ============ PROJECTS ============ -->
+        <section id="projects" class="screen reveal">
+            <header class="screen-head">
+                <span class="screen-num">03</span>
+                <h2>Projects</h2>
+                <span class="screen-sub">Things I built</span>
+            </header>
+
+            <div class="proj">
+                <ol class="proj-list" id="projList" aria-label="Project list"></ol>
+                <article class="proj-detail" id="projDetail" aria-live="polite">
+                    <div class="proj-media"><img id="pdImg" src="" alt=""></div>
+                    <div class="proj-info">
+                        <span class="proj-idx" id="pdIdx">01</span>
+                        <h3 id="pdTitle"></h3>
+                        <p id="pdDesc"></p>
+                        <ul class="proj-tags" id="pdTags"></ul>
+                        <a id="pdLink" class="slab slab-dark small" target="_blank" rel="noopener noreferrer"><span>View on GitHub</span><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </article>
+            </div>
+            <p class="hint"><kbd>↑</kbd><kbd>↓</kbd> browse projects</p>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="screen reveal">
+            <header class="screen-head">
+                <span class="screen-num">04</span>
+                <h2>Contact</h2>
+                <span class="screen-sub">Get in touch</span>
+            </header>
+
+            <div class="contact">
+                <div class="contact-copy">
+                    <p class="lead">Have a project in mind, a question, or just want to talk about roguelikes and Touhou music?</p>
+                    <ul class="links">
+                        <li><a href="mailto:yohib.hussain@gmail.com"><i class="fa-solid fa-envelope"></i>yohib.hussain@gmail.com</a></li>
+                        <li><a href="https://github.com/SakuraBlossomTree" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i>SakuraBlossomTree</a></li>
+                        <li><a href="YohibHussain.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-lines"></i>Resume (PDF)</a></li>
+                    </ul>
+                </div>
+                <form class="contact-form" action="mailto:yohib.hussain@gmail.com" method="post" enctype="text/plain">
+                    <label><span>Name</span><input type="text" name="name" required></label>
+                    <label><span>Email</span><input type="email" name="email" required></label>
+                    <label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+                    <button type="submit" class="slab slab-dark"><span>Send Message</span><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <span>© 2026 Yohib Hussain</span>
+            <span class="foot-links">
+                <a href="https://github.com/SakuraBlossomTree" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:yohib.hussain@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            </span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
