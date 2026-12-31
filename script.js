@@ -62,6 +62,13 @@ const PROJECTS = [
     desc: "A work-in-progress mod that brings Persona 3 Portable closer to Persona 3 FES, with Persona 3 Reload's music and UI style. I decrypted and decompiled the game, built a one-command ISO builder, and swapped in 53 Reload songs and 565 Reload portraits. I redrew the font and menus, and rewrote the pause menu in C as a patch to the game's MIPS code. It also loads walkable 3D rooms converted from FES, such as the dorm, school lobby and Paulownia Mall, which P3P never had.",
     tags: ["Reverse Engineering", "C / MIPS", "Python", "Ghidra", "PPSSPP"],
     link: null
+  },
+  {
+    title: "Red Music Player",
+    img: "public/images/RedPlayer.jpg",
+    desc: "A self-hosted web player that streams the music library on my homelab server. It has search, a drag-to-reorder queue, artist, album and year filters, repeat, keyboard shortcuts and media keys, and it picks up where you left off after a reload. The backend is a small Flask app in front of Navidrome, with listener limits, cached artwork and an MP3 fallback, running in Docker behind a Cloudflare Tunnel.",
+    tags: ["JavaScript", "Flask", "Subsonic API", "Docker", "Cloudflare Tunnel"],
+    link: null
   }
 ];
 
